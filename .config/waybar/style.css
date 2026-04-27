@@ -1,0 +1,112 @@
+* {
+  font-family: "Noto Sans Mono", "Sarasa Mono SC", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+/* 整个 waybar = 一颗悬浮胶囊 */
+window#waybar {
+  background-color: rgba(24, 24, 27, 0.78);
+  color: #e4e4e7;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background-color 0.3s ease;
+}
+
+/* 模块全部透明,共享同一个胶囊背景 */
+#workspaces,
+#window,
+#custom-media,
+#pulseaudio,
+#battery,
+#clock {
+  background: transparent;
+  padding: 0 12px;
+  color: #e4e4e7;
+}
+
+/* 工作区点点 */
+#workspaces {
+  padding: 0 10px;
+}
+
+#workspaces button {
+  padding: 0 4px;
+  margin: 0 2px;
+  background: transparent;
+  color: #52525b;
+  font-size: 10px;
+  transition: color 0.2s ease;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+#workspaces button:hover {
+  background: transparent;
+  color: #a1a1aa;
+  box-shadow: none;
+}
+
+#workspaces button.active {
+  color: #e4e4e7;
+}
+
+/* 当前窗口:斜体、低调 */
+#window {
+  font-style: italic;
+  font-weight: 400;
+  color: #a1a1aa;
+}
+
+/* 没窗口时隐藏 padding,避免空白胶囊感 */
+window#waybar.empty #window {
+  padding: 0;
+}
+
+/* 音乐 */
+#custom-media {
+  color: #d4d4d8;
+  padding: 0 12px;
+}
+
+/* 时钟稍微强调 */
+#clock {
+  color: #fafafa;
+  font-weight: 600;
+  padding-right: 16px;
+}
+
+/* 电池状态色 */
+#battery.warning {
+  color: #f4a261;
+}
+
+#battery.critical {
+  color: #e76f51;
+}
+
+#battery.charging {
+  color: #a3be8c;
+}
+
+/* 静音时 */
+#pulseaudio.muted {
+  color: #71717a;
+}
+
+/* tooltip 也走克制风 */
+tooltip {
+  background-color: rgba(24, 24, 27, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+}
+
+tooltip label {
+  color: #e4e4e7;
+  padding: 6px 10px;
+  font-family: "Noto Sans Mono", monospace;
+  font-size: 11px;
+}

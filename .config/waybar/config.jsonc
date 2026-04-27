@@ -1,0 +1,67 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "spacing": 0,
+  "margin-top": 8,
+  "margin-left": 16,
+  "margin-right": 16,
+
+  "modules-left": ["niri/workspaces", "custom/media"],
+  "modules-center": ["niri/window"],
+  "modules-right": ["pulseaudio", "battery", "clock"],
+
+  "niri/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "active": "●",
+      "default": "○"
+    },
+    "on-click": "activate"
+  },
+
+  "niri/window": {
+    "format": "{title}",
+    "max-length": 50,
+    "separate-outputs": true,
+    "tooltip": false
+  },
+
+  "custom/media": {
+    "format": "{}",
+    "max-length": 38,
+    "exec": "~/.config/waybar/scripts/media.sh",
+    "exec-if": "playerctl status 2>/dev/null | grep -qE 'Playing|Paused'",
+    "interval": 2,
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous",
+    "tooltip": false
+  },
+
+  "pulseaudio": {
+    "format": "{volume}",
+    "format-muted": "—",
+    "on-click": "pavucontrol",
+    "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+    "tooltip": false
+  },
+
+  "battery": {
+    "format": "{capacity}",
+    "format-charging": "{capacity}⁺",
+    "format-plugged": "{capacity}",
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "tooltip": false
+  },
+
+  "clock": {
+    "format": "{:%H:%M}",
+    "format-alt": "{:%m-%d  %a}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  }
+}
